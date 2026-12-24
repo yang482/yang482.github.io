@@ -1,0 +1,25 @@
+{% assign related = site.posts | where: 'project', include.project.id %}
+<article class="home-project project-list-card" id="{{ include.project.id | escape }}">
+  <h2>
+    <a class="series-link" href="{{ '/projects/' | append: include.project.id | append: '/' | relative_url }}">
+      <span>{{ include.project.name | escape }}</span>
+      <span class="post-count">{{ related.size | default: 0 }}건</span>
+    </a>
+  </h2>
+  <p>{{ include.project.summary | escape }}</p>
+  <ul class="project-stack" aria-label="사용 기술">
+    {% for tech in include.project.stack %}<li>{{ tech | escape }}</li>{% endfor %}
+  </ul>
+  {% if include.project.repo or include.project.results %}
+    <div class="project-links">
+      {% if include.project.repo %}
+        <a href="{{ include.project.repo | escape }}" aria-label="{{ include.project.name | escape }} GitHub 저장소">
+          <i class="fab fa-github" aria-hidden="true"></i> GitHub <span aria-hidden="true">↗</span>
+        </a>
+      {% endif %}
+      {% if include.project.results %}
+        <a href="{{ include.project.results | escape }}">실험 결과 보기 <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>

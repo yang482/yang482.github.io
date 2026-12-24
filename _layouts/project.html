@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% assign project = page.project %}
+{% assign entries = site.posts | where: 'project', project.id | sort: 'date' %}
+{% assign groups = entries | group_by_exp: 'entry', "entry.categories[1] | default: ''" %}
+<article class="series-page">
+  <h1 class="dynamic-title">{{ project.name | escape }}</h1>
+  <h2 class="series-heading">연재 목차 <small>총 {{ entries.size }}편</small></h2>
+  {% assign number = 0 %}
+  {% for group in groups %}
+    <section class="series-topic">
+      {% if groups.size > 1 or group.name != empty %}
+        <h3>{{ group.name | default: '기타' | escape }} <small>{{ group.size }}편</small></h3>
+      {% endif %}
+      <ol>
+        {% for entry in group.items %}
+          {% assign number = number | plus: 1 %}
+          <li><a href="{{ entry.url | relative_url }}">
+            <span class="series-number">{% if number < 10 %}0{% endif %}{{ number }}</span>
+            <span>{{ entry.title | escape }}</span>
+            <span aria-hidden="true">→</span>
+          </a></li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% else %}
+    <p>첫 글을 준비하고 있습니다.</p>
+  {% endfor %}
+  <a href="{{ '/projects/' | relative_url }}">← 전체 프로젝트</a>
+</article>

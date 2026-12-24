@@ -10,14 +10,29 @@ layout: page
 
 {% assign group_index = 0 %}
 
-{% assign sort_categories = site.categories | sort %}
+{% assign category_names = '' | split: '' %}
+{% for project in site.data.projects %}
+  {% assign project_posts = site.posts | where: 'project', project.id %}
+  {% for post in project_posts %}
+    {% if post.categories[0] %}
+      {% assign category_names = category_names | push: post.categories[0] %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
 
-{% for category in sort_categories %}
-  {% assign category_name = category | first %}
-  {% assign posts_of_category = category | last %}
-  {% assign first_post = posts_of_category | first %}
+{% comment %}Append remaining top-level categories alphabetically, keeping the first occurrence.{% endcomment %}
+{% assign other_names = '' | split: '' %}
+{% for post in site.posts %}
+  {% if post.categories[0] %}
+    {% assign other_names = other_names | push: post.categories[0] %}
+  {% endif %}
+{% endfor %}
+{% assign other_names = other_names | sort %}
+{% assign category_names = category_names | concat: other_names | uniq %}
 
-  {% if category_name == first_post.categories[0] %}
+{% for category_name in category_names %}
+  {% assign posts_of_category = site.categories[category_name] %}
+  {% if posts_of_category.size > 0 %}
     {% assign sub_categories = '' | split: '' %}
 
     {% for post in posts_of_category %}

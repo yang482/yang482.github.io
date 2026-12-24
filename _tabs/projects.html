@@ -1,0 +1,10 @@
+---
+layout: page
+icon: fas fa-folder-open
+order: 0
+description: 개인 프로젝트별로 사용한 기술과 실험 결과, 관련 글을 모았습니다.
+---
+
+{% for project in site.data.projects %}
+  {% include project-card.html project=project %}
+{% endfor %}

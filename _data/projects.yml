@@ -1,0 +1,8 @@
+# 홈과 상위 카테고리에 표시할 순서대로 추가합니다. 관련 글의 머리말에 project: ticket-rush 처럼 id를 지정합니다.
+- id: ticket-rush
+  name: Ticket Rush
+  preview: 대용량 트래픽 처리와 Kubernetes 무중단 배포 실험
+  summary: 선착순 예매를 예제로 대용량 트래픽 처리와 Kubernetes 무중단 운영을 실험했습니다. GitHub Actions와 Argo CD로 배포를 자동화하고 장애 상황에서 복구 과정도 확인했습니다.
+  stack: [Java, Spring Boot, PostgreSQL, Redis, Kafka, Kubernetes, GitHub Actions, Argo CD]
+  repo: https://github.com/yang482/ticket-rush
+  results: https://github.com/yang482/ticket-rush/blob/main/docs/RESULTS.md

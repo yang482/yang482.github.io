@@ -121,6 +121,12 @@ script_includes:
 
   <div class="content">
     {{ content }}
+    {% if page.project %}
+      {% assign series = site.data.projects | where: 'id', page.project | first %}
+      {% if series %}
+        <p class="mt-5"><a href="{{ '/projects/' | append: series.id | append: '/' | relative_url }}">← {{ series.name | escape }} 연재 목차</a></p>
+      {% endif %}
+    {% endif %}
   </div>
 
   <div class="post-tail-wrapper text-muted">
