@@ -6,7 +6,7 @@ theme: jekyll-theme-chirpy
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
-lang: ko
+lang: ko-KR
 
 # Change to your timezone › https://kevinnovak.github.io/Time-Zone-Picker
 timezone: Asia/Seoul
@@ -19,7 +19,7 @@ title: Y's Blog # the main title
 tagline: All is well. # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
-  A minimal, responsive and feature-rich Jekyll theme for technical writing.
+  S.H.YANG의 개발 블로그입니다. HTTP와 REST API 설계 등 시스템 디자인을 공부하며 배운 점과 개발 경험을 기록합니다.
 
 # Fill in the protocol & hostname for your site.
 # e.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -169,9 +169,6 @@ collections:
   tabs:
     output: true
     sort_by: order
-  app:
-    output: true
-    permalink: /:name
 
 defaults:
   - scope:
@@ -207,7 +204,13 @@ compress_html:
   ignore:
     envs: [development]
 
+plugins:
+  - jekyll-redirect-from
+
 exclude:
+  - purgecss.js
+  - assets/js/data/swconf.js
+  - assets/lib
   - "*.gem"
   - "*.gemspec"
   - docs

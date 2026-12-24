@@ -1,84 +1,56 @@
-<!-- markdownlint-disable-next-line -->
-<div align="center">
+# Y's Blog
 
-  <!-- markdownlint-disable-next-line -->
-  # Chirpy Jekyll Theme
+[S.H.YANG의 개발 블로그](https://yang482.github.io/)입니다. Jekyll과 [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 7.6.0을 사용합니다.
 
-  A minimal, responsive, and feature-rich Jekyll theme for technical writing.
+## 로컬에서 실행하기
 
-  [![Open in Dev Containers](https://img.shields.io/static/v1?label=Dev%20Containers&logo=visualstudiocode&message=Open&color=deepskyblue)][open-container]&nbsp;
-  [![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy?&logo=RubyGems&logoColor=ghostwhite&label=gem&color=tomato)][gem]&nbsp;
-  [![GitHub license](https://img.shields.io/github/license/cotes2020/jekyll-theme-chirpy)][license]&nbsp;
-  [![CI](https://img.shields.io/github/actions/workflow/status/cotes2020/jekyll-theme-chirpy/ci.yml?logo=github)][ci]&nbsp;
-  [![Codacy Badge](https://app.codacy.com/project/badge/Grade/4e556876a3c54d5e8f2d2857c4f43894)][codacy]
+Ruby 3.3과 Bundler가 필요합니다. 저장소 루트에서 실행합니다.
 
-  [**Live Demo** →][demo]
+```sh
+bundle install
+bundle exec jekyll serve --livereload
+```
 
-  [![Devices Mockup](https://chirpy-img.netlify.app/commons/devices-mockup.png)][demo]
+[로컬 블로그](http://localhost:4000)를 열어 확인합니다. `_config.yml`을 바꾸면 서버를 다시 시작합니다.
 
-</div>
+## 글 쓰기
 
-## Features
+`_posts/2026-12-25-example.md`처럼 날짜와 영문 슬러그로 파일 이름을 정합니다. 아래 예시에서 날짜와 내용을 바꿉니다.
 
-- Dark Theme
-- Localized UI language
-- Pinned Posts on Home Page
-- Hierarchical Categories
-- Trending Tags
-- Table of Contents
-- Last Modified Date
-- Syntax Highlighting
-- Mathematical Expressions
-- Mermaid Diagrams & Flowcharts
-- Dark Mode Images
-- Embed Media
-- Comment Systems
-- Built-in Search
-- Atom Feeds
-- PWA
-- Web Analytics
-- SEO & Performance Optimization
+```markdown
+---
+title: 요청과 응답으로 이해하는 HTTP
+date: 2026-12-25 10:00:00 +0900
+description: 브라우저가 서버에 요청을 보내고 응답을 받는 과정을 살펴봅니다.
+categories: [시스템 디자인]
+tags: [http]
+comments: true
+---
 
-## Documentation
+본문을 여기에 씁니다.
+```
 
-To learn how to use, develop, and upgrade the project, please refer to the [Wiki][wiki].
+- 주소는 기본적으로 `/posts/example/`입니다. 발행 후 주소를 바꾸면 새 글 머리말에 `redirect_from: /posts/example/`으로 이전 주소를 남깁니다. Giscus는 경로로 토론을 찾으므로 기존 댓글도 확인합니다.
+- 소개는 `_tabs/about.md`, 프로필과 댓글 설정은 `_config.yml`, 이미지는 `assets/img/`에서 관리합니다.
+- 댓글은 [blog-comments](https://github.com/yang482/blog-comments/discussions)에 연결됩니다. 글마다 `comments: false`로 끌 수 있습니다.
 
-## Contributing
+## 테마 관리
 
-Contributions (_pull requests_, _issues_, and _discussions_) are what make the open-source community such an amazing place
-to learn, inspire, and create. Any contributions you make are greatly appreciated.
-For details, see the "[Contributing Guidelines][contribute-guide]".
+테마 소스를 저장소에 포함합니다. 글만 쓸 때는 Node.js가 필요 없습니다. 테마 소스나 npm 의존성을 변경할 때는 Node.js 24에서 아래 명령을 실행하고 `assets/js/dist/`와 `_sass/vendors/`의 변경도 함께 커밋합니다.
 
-## Credits
+```sh
+npm ci
+npm test
+npm run build
+```
 
-### Contributors
+Ruby 의존성은 `bundle update`, npm 의존성은 `npm update`로 갱신합니다. 두 잠금 파일을 함께 검토하고 Linux 배포용 플랫폼을 유지합니다.
 
-Thanks to [all the contributors][contributors] involved in the development of the project!
+## 배포 전 확인
 
-[![all-contributors](https://contrib.rocks/image?repo=cotes2020/jekyll-theme-chirpy&columns=16)][contributors]
-<sub> — Made with [contrib.rocks](https://contrib.rocks)</sub>
+```sh
+JEKYLL_ENV=production bundle exec jekyll build
+bundle exec htmlproofer _site --disable-external
+```
 
-### Third-Party Assets
-
-This project is built on the [Jekyll][jekyllrb] ecosystem and some [great libraries][lib], and is developed using [VS Code][vscode] as well as tools provided by [JetBrains][jetbrains] under a non-commercial open-source software license.
-
-The avatar and favicon for the project's website are from [ClipartMAX][clipartmax].
-
-## License
-
-This project is published under [MIT License][license].
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[ci]: https://github.com/cotes2020/jekyll-theme-chirpy/actions/workflows/ci.yml?query=event%3Apush+branch%3Amaster
-[codacy]: https://app.codacy.com/gh/cotes2020/jekyll-theme-chirpy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade
-[license]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/LICENSE
-[open-container]: https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/cotes2020/jekyll-theme-chirpy
-[jekyllrb]: https://jekyllrb.com/
-[clipartmax]: https://www.clipartmax.com/middle/m2i8b1m2K9Z5m2K9_ant-clipart-childrens-ant-cute/
-[demo]: https://cotes2020.github.io/chirpy-demo/
-[wiki]: https://github.com/cotes2020/jekyll-theme-chirpy/wiki
-[contribute-guide]: https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/docs/CONTRIBUTING.md
-[contributors]: https://github.com/cotes2020/jekyll-theme-chirpy/graphs/contributors
-[lib]: https://github.com/cotes2020/chirpy-static-assets
-[vscode]: https://code.visualstudio.com/
-[jetbrains]: https://www.jetbrains.com/?from=jekyll-theme-chirpy
+`main`에 푸시하면 [GitHub Actions](https://github.com/yang482/yang482.github.io/actions/workflows/jekyll.yml)에서 빌드한 뒤 GitHub Pages에 배포합니다. 실패하면 먼저 build와 deploy 중 어느 단계에서 멈췄는지 확인합니다.

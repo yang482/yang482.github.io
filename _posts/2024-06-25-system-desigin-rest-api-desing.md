@@ -4,6 +4,9 @@
 # published
 
 title: REST API 설계
+description: 리소스와 HTTP 메서드를 중심으로 REST API를 설계하고 응답과 버전을 관리하는 방법을 정리했습니다.
+permalink: /posts/system-design-rest-api-design/
+redirect_from: /posts/system-desigin-rest-api-desing/
 date: 2024-06-25 10:57:00 +0900
 categories: ["시스템 디자인"]
 tags: ["rest api"]     # TAG names should always be lowercase

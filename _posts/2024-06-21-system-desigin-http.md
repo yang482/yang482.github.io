@@ -4,6 +4,9 @@
 # published
 
 title: HTTP
+description: HTTP의 무상태성, 요청과 응답의 구조, 헤더와 본문의 역할을 살펴봅니다.
+permalink: /posts/system-design-http/
+redirect_from: /posts/system-desigin-http/
 date: 2024-06-21 22:37:00 +0900
 categories: ["시스템 디자인"]
 tags: ["http"]     # TAG names should always be lowercase

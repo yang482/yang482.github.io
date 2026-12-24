@@ -1,8 +1,15 @@
 ---
-# the default layout is 'page'
 icon: fas fa-info-circle
 order: 4
+description: S.H.YANG이 개발 경험과 시스템 디자인 공부를 기록하는 이유를 소개합니다.
 ---
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+안녕하세요. 개발자 S.H.YANG입니다.
+
+이력서를 정리하다 보니 몇 줄의 경력만으로는 그동안 어떤 문제를 만나고 어떻게 풀었는지 다 담기 어려웠습니다. 그때 미처 적지 못한 이야기를 이곳에 남깁니다.
+
+처음 코딩을 배울 때는 반복문으로 별을 찍는 일이 참 지루했습니다. [첫 번째 회고](/posts/memoir-1/)는 그 시절 이야기로 시작합니다.
+
+이 블로그에서 다루는 주제 중 하나는 [시스템 디자인](/categories/시스템-디자인/)입니다. HTTP 요청과 응답부터 REST API의 리소스 설계까지, 공부하면서 이해한 내용을 제 말로 풀어 씁니다. 다른 접근법이 떠오르거나 잘못된 부분을 발견하시면 글 아래에 댓글로 알려 주세요.
+
+[GitHub에서 제 프로젝트 보기](https://github.com/yang482)

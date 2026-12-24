@@ -4,6 +4,9 @@
 # published
 
 title: 시스템 디자인을 공부하며..
+description: 시스템 디자인 공부를 시작하며 참고한 강의와 학습 자료를 정리했습니다.
+permalink: /posts/system-design-1/
+redirect_from: /posts/system-desigin-1/
 date: 2024-06-20 16:38:00 +0900
 categories: ["시스템 디자인"]
 tags: []     # TAG names should always be lowercase
