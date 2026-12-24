@@ -47,6 +47,15 @@ layout: default
 {% endif %}
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
+  {% if site.posts.size == 0 %}
+    <section class="mt-5">
+      <h1>Ticket Rush</h1>
+      <p>티켓 1,000장을 동시에 여러 사람이 예매하면 정확히 1,000장만 팔릴까요?</p>
+      <p>선착순 예매 시스템을 만들고 부하를 걸어 확인한 결과를 첫 글로 준비하고 있습니다.</p>
+      <a href="https://github.com/yang482/ticket-rush">GitHub에서 실험 결과 보기 →</a>
+    </section>
+  {% endif %}
+
   {% for post in posts %}
     <article class="card-wrapper card">
       <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
