@@ -11,10 +11,6 @@
     {% seo title=false %}
   {%- endcapture -%}
 
-  {% if page.hide_profile %}
-    {% assign seo_tags = seo_tags | split: '<script type="application/ld+json">' | first %}
-  {% endif %}
-
   <!-- Setup Open Graph image -->
 
   {% if page.image %}

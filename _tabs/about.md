@@ -1,7 +1,6 @@
 ---
 icon: fas fa-info-circle
 order: 4
-hide_profile: true
 description: 기업 업무 시스템을 개발하고 운영해 온 백엔드 개발자가 개인 프로젝트에서 고민하고 배운 점을 기록합니다.
 ---
 
