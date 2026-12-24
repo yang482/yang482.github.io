@@ -13,3 +13,18 @@
 ';
 
 /* append your custom style below */
+
+.content .about-intro {
+  font-size: clamp(1.08em, 1em + 0.35vw, 1.2em);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-wrap: balance;
+  margin-bottom: 1.6rem;
+}
+
+.content .about-closing {
+  margin-top: 1.6rem;
+  font-size: 1.04em;
+  font-weight: 600;
+}
