@@ -21,6 +21,19 @@
               </a>
             </span>
 
+            {% if page.layout == 'post' %}
+              {% assign project = site.data.projects | where: 'id', page.project | first %}
+              {% if page.project and project %}
+                <span><a href="{{ '/projects/' | relative_url }}">{{ site.data.locales[include.lang].tabs.projects | default: 'Projects' }}</a></span>
+                <span><a href="{{ '/projects/' | append: project.id | append: '/' | relative_url }}">{{ project.name | escape }}</a></span>
+              {% elsif page.categories.size > 0 %}
+                {% assign category = page.categories | first %}
+                {% capture category_url %}/categories/{{ category | slugify | url_encode }}/{% endcapture %}
+                <span><a href="{{ '/categories/' | relative_url }}">{{ site.data.locales[include.lang].tabs.categories }}</a></span>
+                <span><a href="{{ category_url | relative_url }}">{{ category | escape }}</a></span>
+              {% endif %}
+            {% endif %}
+
           {% elsif forloop.last %}
             {% if page.collection == 'tabs' %}
               <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
