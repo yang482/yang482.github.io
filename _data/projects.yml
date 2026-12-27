@@ -6,3 +6,14 @@
   stack: [Java, Spring Boot, PostgreSQL, Redis, Kafka, Kubernetes, GitHub Actions, Argo CD]
   repo: https://github.com/yang482/ticket-rush
   results: https://github.com/yang482/ticket-rush/blob/main/docs/RESULTS.md
+
+- id: ai-tutor
+  name: AI Tutor
+  preview: 문제 사진이나 질문을 바탕으로 단계별 힌트와 풀이 피드백을 주는 AI 튜터
+  summary: 초·중·고 학생이 질문을 입력하거나 문제 사진을 올리면 AI가 단계별 힌트와 풀이 피드백을 제공합니다. 학생과 보호자를 위한 학습 웹과 관리자 웹을 구현한 학습용 프로젝트입니다.
+  stack: [Spring Boot, Spring AI, PostgreSQL, Expo, React Native Web]
+  repos:
+    - name: Backend
+      url: https://github.com/yang482/ai-tutor-backend
+    - name: Frontend
+      url: https://github.com/yang482/ai-tutor-frontend
