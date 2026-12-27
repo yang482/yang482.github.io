@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" width="760" height="236" role="img"><title>저장할 요청이 많을 때: 응답, 판매, 저장</title><style>
+.bg{fill:#fff}.s1{fill:#257de0}.s2{fill:#f47230}.l1{stroke:#257de0}.l2{stroke:#f47230}
+.ring{stroke:#fff;stroke-width:2}.grid{stroke:#e6e6e6}.axis{stroke:#b8b8b8}.ref{stroke:#666;stroke-dasharray:6 4}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:13px;fill:#191919}
+.t{font-size:16px;font-weight:600}.p{font-weight:600}.m{fill:#666;font-size:12px}
+@media (prefers-color-scheme:dark){
+.bg{fill:#191919}.s1{fill:#338ced}.s2{fill:#e76624}.l1{stroke:#338ced}.l2{stroke:#e76624}
+.ring{stroke:#191919}.grid{stroke:#333}.axis{stroke:#5c5c5c}.ref{stroke:#9c9c9c}
+text{fill:#efefef}.m{fill:#9c9c9c}}
+</style><rect class="bg" width="760" height="236" rx="8"/>
+<text x="24.0" y="32.0" class="t" text-anchor="start">저장할 요청이 많을 때: 응답, 판매, 저장</text>
+<text x="24.0" y="53.0" class="m" text-anchor="start">재고 100,000 · 최대 8,000 rps · 3회 중앙값</text>
+<text x="172.0" y="115.0" class="" text-anchor="end">Redis Lua (응답 전 저장)</text>
+<text x="172.0" y="149.0" class="" text-anchor="end">Kafka (한 건씩 저장)</text>
+<text x="172.0" y="183.0" class="" text-anchor="end">Kafka + 배치 500</text>
+<text x="184.0" y="78.0" class="p" text-anchor="start">응답 시간 p95</text>
+<path class="s1" d="M184.0 101.0h104.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-104.7z"/>
+<text x="299.7" y="115.5" class="" text-anchor="start">7,212ms</text>
+<path class="s1" d="M184.0 135.0h0.8q0.8 0 0.8 0.8v18.5q0 0.8 -0.8 0.8h-0.8z"/>
+<text x="191.1" y="149.5" class="" text-anchor="start">6.59ms</text>
+<path class="s1" d="M184.0 169.0h0.8q0.8 0 0.8 0.8v18.5q0 0.8 -0.8 0.8h-0.8z"/>
+<text x="191.1" y="183.5" class="" text-anchor="start">6.61ms</text>
+<line class="axis" x1="184.0" x2="184.0" y1="92" y2="196"/>
+<text x="370.7" y="78.0" class="p" text-anchor="start">측정 중 판매 (장)</text>
+<path class="s1" d="M370.7 101.0h51.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-51.7z"/>
+<text x="433.4" y="115.5" class="" text-anchor="start">51,290</text>
+<path class="s1" d="M370.7 135.0h104.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-104.7z"/>
+<text x="486.3" y="149.5" class="" text-anchor="start">100,000</text>
+<path class="s1" d="M370.7 169.0h104.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-104.7z"/>
+<text x="486.3" y="183.5" class="" text-anchor="start">100,000</text>
+<line class="axis" x1="370.7" x2="370.7" y1="92" y2="196"/>
+<text x="557.3" y="78.0" class="p" text-anchor="start">저장 대기</text>
+<text x="564.3" y="115.5" class="" text-anchor="start">0초</text>
+<path class="s1" d="M557.3 135.0h104.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-104.7z"/>
+<text x="673.0" y="149.5" class="" text-anchor="start">65초</text>
+<text x="564.3" y="183.5" class="" text-anchor="start">0초</text>
+<line class="axis" x1="557.3" x2="557.3" y1="92" y2="196"/>
+<text x="24.0" y="224.0" class="m" text-anchor="start">저장 대기: 부하가 끝난 뒤 DB 저장이 모두 끝나기까지 걸린 시간</text>
+</svg>
