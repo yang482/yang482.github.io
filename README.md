@@ -13,6 +13,29 @@ bundle exec jekyll serve --livereload
 
 [로컬 블로그](http://localhost:4000)를 열어 확인합니다. `_config.yml`을 바꾸면 서버를 다시 시작합니다.
 
+## 프로젝트와 저장소 추가하기
+
+`_data/projects.yml`에 프로젝트를 추가합니다. 저장소가 하나면 기존처럼 `repo`에 주소를 적습니다. 여러 개면 아래 예시처럼 `repos`에 이름과 주소를 표시할 순서대로 적습니다.
+
+```yaml
+- id: my-platform
+  name: My Platform
+  preview: 서비스 배포 자동화
+  summary: API와 웹 서비스를 각각 빌드하고 배포하는 과정을 기록합니다.
+  stack: [Java, React, Kubernetes]
+  repos:
+    - name: Backend
+      url: https://github.com/example/platform-api
+    - name: Frontend
+      url: https://github.com/example/platform-web
+    - name: Infrastructure
+      url: https://github.com/example/platform-infra
+```
+
+`repos`에 주소가 있는 항목이 있으면 `repo`보다 우선합니다. 공개할 저장소가 없으면 두 속성을 모두 생략할 수 있습니다. 실험 결과 링크는 `results`로 따로 지정합니다.
+
+관련 글의 머리말에는 저장소 수와 관계없이 `project: my-platform`처럼 프로젝트의 `id`를 적습니다.
+
 ## 글 쓰기
 
 `_posts/2026-12-25-example.md`처럼 날짜와 영문 슬러그로 파일 이름을 정합니다. 아래 예시에서 날짜와 내용을 바꿉니다.

@@ -10,9 +10,18 @@
   <ul class="project-stack" aria-label="사용 기술">
     {% for tech in include.project.stack %}<li>{{ tech | escape }}</li>{% endfor %}
   </ul>
-  {% if include.project.repo or include.project.results %}
+  {% assign repos = include.project.repos | where_exp: 'repo', 'repo.url and repo.url != empty' %}
+  {% if repos.size > 0 or include.project.repo or include.project.results %}
     <div class="project-links">
-      {% if include.project.repo %}
+      {% if repos.size > 0 %}
+        <span><i class="fab fa-github" aria-hidden="true"></i> GitHub</span>
+        {% for repo in repos %}
+          {% assign label = repo.name | default: repo.url %}
+          <a href="{{ repo.url | escape }}" aria-label="{{ include.project.name | escape }} {{ label | escape }} 저장소">
+            {{ label | escape }} <span aria-hidden="true">↗</span>
+          </a>
+        {% endfor %}
+      {% elsif include.project.repo %}
         <a href="{{ include.project.repo | escape }}" aria-label="{{ include.project.name | escape }} GitHub 저장소">
           <i class="fab fa-github" aria-hidden="true"></i> GitHub <span aria-hidden="true">↗</span>
         </a>
