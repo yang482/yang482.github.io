@@ -136,3 +136,13 @@ Redis와 Kafka를 마법 같은 도구라고 생각했다.
 
 이 프로젝트 하나로 모든 경험을 대신할 수는 없겠지만,  
 Redis와 Kafka를 언제, 왜 사용해야 하는지 조금이나마 이해할 수 있었다.
+
+## 그래프별 측정 원본
+
+각 실험의 회차별 폴더에서  
+`summary.json`으로 k6 측정값을, `verify.txt`로 초과 판매와 재고 불일치 여부를 확인할 수 있다.  
+Kafka 실험의 저장 대기 시간과 컨슈머 단독 실험의 초당 저장 건수는 `drain.txt`에 있다.
+
+- **티켓 1,000장** — [NO-LOCK](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/05-no-lock) · [조건부 UPDATE](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/07-conditional-update) · [Redis DECR](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/08-redis) · [Redis Lua](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/09-redis-lua) · [Kafka](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/11-kafka)
+- **컨슈머 저장 속도** — [컨슈머 1개](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/14-kafka-backlog-baseline) · [컨슈머 3개](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/15-kafka-consumers3) · [배치 10건](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/16-kafka-batch10) · [배치 100건](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/16-kafka-batch100) · [배치 500건](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/16-kafka-batch500) · [배치 2000건](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/16-kafka-batch2000)
+- **티켓 10만 장** — [Redis Lua](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/12-redis-lua-stock100k) · [Kafka](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/13-kafka-stock100k) · [Kafka + 배치 500건](https://github.com/yang482/ticket-rush/tree/debfd59af00e95d51df15aab4f4425bd968643b3/load-test/results/redis-kafka/17-kafka-batch500-live)
